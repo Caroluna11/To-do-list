@@ -1,0 +1,134 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+}
+
+body {
+  background-color: #1b1b32;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 550px;
+  background-color: #2a2a40;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.encabezado h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+  color: #00d26a;
+}
+
+/* Sección de entrada */
+.seccion-entrada {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.seccion-entrada input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #3b3b54;
+  border-radius: 8px;
+  background-color: #1b1b32;
+  color: #ffffff;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.seccion-entrada input:focus {
+  border-color: #00d26a;
+}
+
+.seccion-entrada button {
+  padding: 12px 20px;
+  background-color: #00d26a;
+  border: none;
+  border-radius: 8px;
+  color: #1b1b32;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.seccion-entrada button:hover {
+  background-color: #00b359;
+}
+
+/* Tarjetas de Tarea */
+.lista-tareas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tarea {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1b1b32;
+  padding: 14px 18px;
+  border-radius: 8px;
+  border-left: 5px solid #00d26a;
+  transition: all 0.2s ease;
+}
+
+/* Estado TACHADO / COMPLETADO */
+.tarea.completada {
+  border-left-color: #888;
+  opacity: 0.6;
+}
+
+.tarea.completada .texto-tarea {
+  text-decoration: line-through;
+  color: #a0a0b0;
+}
+
+.texto-tarea {
+  font-size: 1rem;
+  word-break: break-word;
+  margin-right: 15px;
+}
+
+/* Botones de acción */
+.iconos-acciones {
+  display: flex;
+  gap: 12px;
+}
+
+.icono {
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.icono:hover {
+  transform: scale(1.15);
+}
+
+.icono-completar {
+  color: #00d26a;
+}
+
+.icono-editar {
+  color: #ffc107;
+}
+
+.icono-eliminar {
+  color: #f8312f;
+}
