@@ -6,7 +6,7 @@
 }
 
 body {
-  background-color: #1b1b32;
+  background: url(image/background.jpg) no-repeat center center/cover;
   color: #ffffff;
   display: flex;
   justify-content: center;
@@ -16,22 +16,27 @@ body {
 }
 
 .contenedor {
-  width: 100%;
+  width: 90vw; 
   max-width: 550px;
-  background-color: #2a2a40;
-  border-radius: 12px;
-  padding: 30px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  aspect-ratio: 1 / 1; 
+  background-color: rgba(20, 16, 40, 0.1);
+  backdrop-filter: blur(8px); 
+  border-radius: 25%; 
+  padding: 60px; 
+  box-shadow: 0 0 30px rgba(5, 217, 232, 0.2), inset 0 0 20px rgba(255, 42, 109, 0.2); 
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .encabezado h1 {
   text-align: center;
   margin-bottom: 25px;
   font-size: 1.8rem;
-  color: #00d26a;
+  color: #05d9e8;
+  text-shadow: 0 0 10px rgba(5, 217, 232, 0.5);
 }
 
-/* Sección de entrada */
 .seccion-entrada {
   display: flex;
   gap: 10px;
@@ -41,62 +46,81 @@ body {
 .seccion-entrada input {
   flex: 1;
   padding: 12px 16px;
-  border: 2px solid #3b3b54;
+  border: 2px solid #3b2c6b;
   border-radius: 8px;
-  background-color: #1b1b32;
+  background-color: rgba(13, 9, 26, 0.9);
   color: #ffffff;
   font-size: 1rem;
   outline: none;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .seccion-entrada input:focus {
-  border-color: #00d26a;
+  border-color: #05d9e8;
+  box-shadow: 0 0 8px rgba(5, 217, 232, 0.4);
 }
 
 .seccion-entrada button {
   padding: 12px 20px;
-  background-color: #00d26a;
+  background-color: #ff2a6d;
   border: none;
   border-radius: 8px;
-  color: #1b1b32;
+  color: #ffffff;
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 10px rgba(255, 42, 109, 0.4);
 }
 
 .seccion-entrada button:hover {
-  background-color: #00b359;
+  background-color: #ff5c8d;
+  box-shadow: 0 0 15px rgba(255, 42, 109, 0.6);
 }
 
-/* Tarjetas de Tarea */
 .lista-tareas {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  flex-grow: 1; 
+  overflow-y: auto; 
+  padding-right: 10px; 
+}
+
+.lista-tareas::-webkit-scrollbar {
+  width: 6px;
+}
+.lista-tareas::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+.lista-tareas::-webkit-scrollbar-thumb {
+  background: #3b2c6b;
+  border-radius: 10px;
+}
+.lista-tareas::-webkit-scrollbar-thumb:hover {
+  background: #05d9e8;
 }
 
 .tarea {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #1b1b32;
+  background-color: rgba(26, 21, 58, 0.9);
   padding: 14px 18px;
   border-radius: 8px;
-  border-left: 5px solid #00d26a;
+  border-left: 5px solid #05d9e8;
   transition: all 0.2s ease;
 }
 
-/* Estado TACHADO / COMPLETADO */
 .tarea.completada {
-  border-left-color: #888;
-  opacity: 0.6;
+  border-left-color: #4a4a6a;
+  opacity: 0.5;
 }
 
 .tarea.completada .texto-tarea {
   text-decoration: line-through;
-  color: #a0a0b0;
+  color: #8b8b9e;
 }
 
 .texto-tarea {
@@ -105,7 +129,6 @@ body {
   margin-right: 15px;
 }
 
-/* Botones de acción */
 .iconos-acciones {
   display: flex;
   gap: 12px;
@@ -118,17 +141,18 @@ body {
 }
 
 .icono:hover {
-  transform: scale(1.15);
+  transform: scale(1.2);
 }
 
+
 .icono-completar {
-  color: #00d26a;
+  color: #05d9e8;
 }
 
 .icono-editar {
-  color: #ffc107;
+  color: #b200ff; 
 }
 
 .icono-eliminar {
-  color: #f8312f;
+  color: #ff2a6d; 
 }
